@@ -1,0 +1,736 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GMOBY.COM — Dive into an ever-growing collection of popular apps and games, all chosen to bring you quality, entertainment, and security.">
+  <title>GMOBY.COM — Unlock the Best in Apps and Games</title>
+  
+  <link rel="icon" href="images/125167284.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Rubik:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "GameUnique.pages.dev",
+    "url": "https://www.GameUnique.pages.dev",
+    "logo": "https://www2.0zz0.com/2025/04/28/17/125167284.png"
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary-blue: #0066ff;
+      --dark-blue: #003399;
+      --light-blue: #00aaff;
+      --black: #0a0a0a;
+      --dark-gray: #111;
+      --medium-gray: #222;
+      --light-gray: #444;
+    }
+    
+    body {
+      margin: 0;
+      background: var(--black);
+      font-family: 'Rubik', sans-serif;
+      color: #fff;
+      overflow-x: hidden;
+    }
+    
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 24px;
+      font-weight: bold;
+      color: var(--primary-blue);
+      text-decoration: none;
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+    
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 16px;
+      transition: color 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    
+    .nav-links a:hover {
+      color: var(--primary-blue);
+    }
+    
+    .menu a {
+      font-size: 24px;
+      color: #fff;
+      text-decoration: none;
+    }
+    
+    header {
+      text-align: center;
+      padding: 30px 20px 20px;
+      background: linear-gradient(135deg, var(--black) 0%, var(--dark-blue) 100%);
+    }
+    
+    h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 3em;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, var(--primary-blue), var(--light-blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 20px rgba(0, 102, 255, 0.3);
+    }
+    
+    .desc {
+      font-size: 15px;
+      max-width: 600px;
+      margin: 0 auto 20px;
+      text-align: center;
+      color: #aaa;
+    }
+    
+    .search-box {
+      margin: 10px auto 20px;
+      width: 85%;
+      max-width: 500px;
+    }
+    
+    input[type="text"] {
+      width: 100%;
+      padding: 14px;
+      border-radius: 10px;
+      border: none;
+      font-size: 16px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      border: 1px solid var(--light-blue);
+    }
+    
+    input[type="text"]::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+    
+    input[type="text"]:focus {
+      outline: none;
+      box-shadow: 0 0 15px var(--primary-blue);
+    }
+    
+    .app-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 30px 20px;
+      gap: 30px;
+      background: var(--black);
+    }
+    
+    .app-card {
+      text-align: center;
+      width: 100%;
+      max-width: 320px;
+      background: var(--dark-gray);
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0, 102, 255, 0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 1px solid rgba(0, 102, 255, 0.2);
+    }
+    
+    .app-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 102, 255, 0.3);
+      border: 1px solid rgba(0, 102, 255, 0.4);
+    }
+
+    .app-card.hidden {
+      display: none;
+    }
+    
+    .app-card img {
+      width: 220px;
+      height: 220px;
+      border-radius: 30px;
+      object-fit: cover;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 0 20px rgba(0, 102, 255, 0.2);
+      border: 1px solid rgba(0, 102, 255, 0.3);
+    }
+    
+    .app-card img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(0, 102, 255, 0.4);
+    }
+    
+    .app-card h3 {
+      margin: 16px 0 8px;
+      font-size: 20px;
+      color: white;
+    }
+    
+    .downloads {
+      font-size: 14px;
+      color: var(--light-blue);
+      margin-bottom: 10px;
+    }
+    
+    .button-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-top: 15px;
+    }
+    
+    .install-btn {
+      width: 80%;
+      padding: 12px;
+      border: none;
+      border-radius: 30px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 0 15px rgba(0, 102, 255, 0.1);
+      color: #fff;
+    }
+    
+    .install-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(0, 102, 255, 0.3);
+    }
+    
+    .ios-btn {
+      background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+    }
+    
+    .android-btn {
+      background: linear-gradient(135deg, #4caf50, #2e7d32);
+    }
+    .windows-btn {
+      background: linear-gradient(135deg, #f9a825, #ef6c00);
+    }
+    
+    .install-btn img {
+      width: 20px;
+      height: 20px;
+    }
+    
+    .support-note {
+      text-align: center;
+      color: #888;
+      font-size: 13px;
+      margin: 40px 0 20px;
+      padding: 20px;
+      background: var(--dark-gray);
+    }
+    
+    .support-note a {
+      color: var(--primary-blue);
+      text-decoration: none;
+    }
+    
+    .support-note a:hover {
+      text-decoration: underline;
+    }
+    
+    .loading-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      display: none;
+      flex-direction: column;
+    }
+    
+    .loader {
+      border: 6px solid rgba(0, 102, 255, 0.1);
+      border-top: 6px solid var(--primary-blue);
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      animation: spin 1s linear infinite;
+      margin-bottom: 15px;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    .loading-text {
+      font-size: 16px;
+      color: #ccc;
+    }
+    
+    /* How It Works Section */
+    .how-it-works {
+      padding: 50px 20px;
+      background: linear-gradient(135deg, var(--black) 0%, var(--dark-blue) 100%);
+      color: white;
+    }
+    
+    .how-it-works h2 {
+      text-align: center;
+      font-size: 2em;
+      margin-bottom: 30px;
+      color: white;
+      font-family: 'Orbitron', sans-serif;
+    }
+    
+    .steps {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .step {
+      flex: 1;
+      min-width: 250px;
+      max-width: 300px;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      border: 1px solid rgba(0, 102, 255, 0.3);
+    }
+    
+    .step-icon {
+      font-size: 40px;
+      color: var(--primary-blue);
+      margin-bottom: 20px;
+    }
+    
+    .step h3 {
+      font-size: 20px;
+      margin-bottom: 15px;
+      color: white;
+    }
+    
+    .step p {
+      color: #ccc;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    
+    /* Browse Categories */
+    .browse-categories {
+      padding: 30px 20px;
+      background: var(--black);
+    }
+    
+    .browse-categories h2 {
+      text-align: center;
+      font-size: 2em;
+      margin-bottom: 30px;
+      color: white;
+      font-family: 'Orbitron', sans-serif;
+    }
+    
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .category {
+      padding: 10px 20px;
+      background: var(--medium-gray);
+      border-radius: 50px;
+      color: white;
+      text-decoration: none;
+      transition: all 0.3s;
+      border: 1px solid var(--light-gray);
+      cursor: pointer;
+    }
+    
+    .category:hover,
+    .category.active {
+      background: var(--primary-blue);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0, 102, 255, 0.3);
+    }
+    
+    /* Footer */
+    footer {
+      background: var(--dark-gray);
+      padding: 20px;
+      text-align: center;
+      color: #888;
+      font-size: 14px;
+    }
+    
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 15px;
+    }
+    
+    .footer-links a {
+      color: #aaa;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    
+    .footer-links a:hover {
+      color: var(--primary-blue);
+    }
+    
+    .copyright {
+      margin-top: 10px;
+    }
+  </style>
+<link rel="me" href="https://www.blogger.com/profile/14508209224161573401">
+<meta name="google-adsense-platform-account" content="ca-host-pub-1556223355139109">
+<meta name="google-adsense-platform-domain" content="blogspot.com">
+</head>
+<body>
+
+  <div class="topbar">
+    <a href="#" class="logo">GameMod</a>
+    <div class="nav-links">
+      <a href="#"><i class="fas fa-home"></i></a>
+      <a href="#browse"><i class="fas fa-th-large"></i></a>
+      <a href="#how-it-works"><i class="fas fa-question-circle"></i></a>
+      <a href="https://instagram.com/gmoby.com_" target="_blank"><i class="fas fa-headset"></i></a>
+    </div>
+  </div>
+
+  <header>
+    <h1>GameMod</h1>
+    <div class="desc">Find the most popular apps and games – fast, fun, and secure.</div>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="🔍 Search games & apps...">
+    </div>
+  </header>
+
+  <!-- Browse Categories Section -->
+  <section class="browse-categories" id="browse">
+    <h2>Browse Categories</h2>
+    <div class="categories">
+      <a class="category active" data-filter="all">All</a>
+      <a class="category" data-filter="action">Action</a>
+      <a class="category" data-filter="sports">Sports</a>
+      <a class="category" data-filter="racing">Racing</a>
+      <a class="category" data-filter="strategy">Strategy</a>
+      <a class="category" data-filter="modded">Modded</a>
+    </div>
+  </section>
+
+  <div class="app-container" id="appContainer">
+    <!-- GAME CARDS START -->
+
+    <!-- NEW Game 1: Car Simulator 2 (Racing) -->
+    <div class="app-card" data-category="racing" data-name="Car Simulator 2">
+      <img src="images/car-sim.png" alt="Car Simulator 2">
+      <h3>Car Simulator 2 MOD</h3>
+      <div class="downloads">10K Downloads</div>
+      <div class="button-group">
+        <button class="install-btn ios-btn" onclick="showLoading()"><i class="fab fa-apple"></i> iOS Version</button>
+        <button class="install-btn android-btn" onclick="showLoading()"><i class="fab fa-android"></i> Android Version</button>
+      </div>
+    </div>
+
+    <!-- NEW Game 2: Grow Empire: Rome (Strategy) -->
+    <div class="app-card" data-category="strategy" data-name="Grow Empire Rome">
+      <img src="images/grow-rome.png" alt="Grow Empire: Rome">
+      <h3>Grow Empire: Rome MOD</h3>
+      <div class="downloads">5K Downloads</div>
+      <div class="button-group">
+        <button class="install-btn ios-btn" onclick="showLoading()"><i class="fab fa-apple"></i> iOS Version</button>
+        <button class="install-btn android-btn" onclick="showLoading()"><i class="fab fa-android"></i> Android Version</button>
+      </div>
+    </div>
+
+    <!-- Game 10 -->
+    <div class="app-card" data-category="racing" data-name="Speed Stars Mod">
+      <img src="https://play-lh.googleusercontent.com/AIdar8HSSXg0NQ6BUR1mVt-uOudupELbjPkU_cgwo_7fP0tKT0R49dfFltYj-43u6A" alt="Unmatched Ego">
+      <h3>Speed Stars Mod</h3>
+      <div class="downloads">+1K Downloads</div>
+      <div class="button-group">
+        <button class="install-btn ios-btn" onclick="showLoading()"><i class="fab fa-apple"></i> iOS Version</button>
+        <button class="install-btn android-btn" onclick="showLoading()"><i class="fab fa-android"></i> Android Version</button>
+      </div>
+    </div>
+
+    <!-- Game 1 -->
+    <div class="app-card" data-category="sports" data-name="The Spike Volley Unlock">
+      <img src="images/164157854.png" alt="The Spike Volley Unlock">
+      <h3>The Spike Volley Unlock</h3>
+      <div class="downloads">+1.9K Downloads</div>
+      <div class="button-group">
+        <button class="install-btn ios-btn" onclick="showLoading()"><i class="fab fa-apple"></i> iOS Version</button>
+        <button class="install-btn android-btn" onclick="showLoading()"><i class="fab fa-android"></i> Android Version</button>
+      </div>
+    </div>
+
+    <!-- Game 2 -->
+    <div class="app-card" data-category="sports" data-name="Rematch Mobile">
+      <img src="images/716342475.png" alt="Rematch Mobile">
+      <h3>Rematch Mobile</h3>
+      <div class="downloads">+9.2K Downloads</div>
+      <div class="button-group">
+        <button class="install-btn ios-btn" onclick="showLoading()"><i class="fab fa-apple"></i> iOS Version</button>
+        <button class="install-btn android-btn" onclick="showLoading()"><i class="fab fa-android"></i> Android Version</button>
+      </div>
+    </div>
+    
+    <!-- Game 3 -->
+    <div class="app-card" data-category="action" data-name="Dragonball Legends UNLIMI">
+      <img src="images/137597587.png" alt="Dragonball Legends UNLIMI">
+      <h3>Dragonball Legends UNLIMI</h3>
+      <div class="downloads">+12K Downloads</div>
+      <div class="button-group">
+        <button class="install-btn ios-btn" onclick="showLoading()"><i class="fab fa-apple"></i> iOS Version</button>
+        <button class="install-btn android-btn" onclick="showLoading()"><i class="fab fa-android"></i> Android Version</button>
+      </div>
+    </div>
+
+    <!-- Game 4 -->
+    <div class="app-card" data-category="sports" data-name="NBA 2K">
+      <img src="images/571323515.png" alt="NBA2K">
+      <h3>NBA 2K</h3>
+      <div class="downloads">+93K Downloads</div>
+      <div class="button-group">
+        <button class="install-btn ios-btn" onclick="showLoading()"><i class="fab fa-apple"></i> iOS Version</button>
+        <button class="install-btn android-btn" onclick="showLoading()"><i class="fab fa-android"></i> Android Version</button>
+        <button class="install-btn windows-btn" onclick="showLoading()"><i class="fab fa-windows"></i> Windows Version</button>
+      </div>
+    </div>
+
+    <!-- Game 5 -->
+    <div class="app-card" data-category="modded" data-name="Tok Unlock">
+      <img src="images/652061468.png" alt="Tok Unlock">
+      <h3>Tok Unlock</h3>
+      <div class="downloads">+3K Downloads</div>
+      <div class="button-group">
+        <button class="install-btn ios-btn" onclick="showLoading()"><i class="fab fa-apple"></i> iOS Version</button>
+        <button class="install-btn android-btn" onclick="showLoading()"><i class="fab fa-android"></i> Android Version</button>
+      </div>
+    </div>
+
+    <!-- Game 4b -->
+    <div class="app-card" data-category="action" data-name="Watch Dogs Mob">
+      <img src="images/249105632.jpg" alt="Watch Dogs Mob">
+      <h3>Watch Dogs Mob</h3>
+      <div class="downloads">+1.3K Downloads</div>
+      <div class="button-group">
+        <button class="install-btn ios-btn" onclick="showLoading()"><i class="fab fa-apple"></i> iOS Version</button>
+        <button class="install-btn android-btn" onclick="showLoading()"><i class="fab fa-android"></i> Android Version</button>
+      </div>
+    </div>
+
+    <!-- Game 6 -->
+    <div class="app-card" data-category="strategy" data-name="Stick War Enhanced">
+      <img src="images/424917720.jpg" alt="Stick War Enhanced">
+      <h3>Stick War Enhanced</h3>
+      <div class="downloads">+87K Downloads</div>
+      <div class="button-group">
+        <button class="install-btn ios-btn" onclick="showLoading()"><i class="fab fa-apple"></i> iOS Version</button>
+        <button class="install-btn android-btn" onclick="showLoading()"><i class="fab fa-android"></i> Android Version</button>
+      </div>
+    </div>
+   
+   <!-- Game 1b -->
+    <div class="app-card" data-category="sports" data-name="U F L">
+      <img src="images/179561698.png" alt="U F L">
+      <h3>U F L</h3>
+      <div class="downloads">+2K Downloads</div>
+      <div class="button-group">
+        <button class="install-btn ios-btn" onclick="showLoading()"><i class="fab fa-apple"></i> iOS Version</button>
+        <button class="install-btn android-btn" onclick="showLoading()"><i class="fab fa-android"></i> Android Version</button>
+      </div>
+    </div>
+    
+    <!-- Game 8 -->
+    <div class="app-card" data-category="modded" data-name="BLOCKBLAST Unlimi">
+      <img src="images/218916502.png" alt="BLOCK BLAST">
+      <h3>BLOCKBLAST Unlimi</h3>
+      <div class="downloads">+160K Downloads</div>
+      <div class="button-group">
+        <button class="install-btn ios-btn" onclick="showLoading()"><i class="fab fa-apple"></i> iOS Version</button>
+        <button class="install-btn android-btn" onclick="showLoading()"><i class="fab fa-android"></i> Android Version</button>
+      </div>
+    </div>
+
+    <!-- Game 7 -->
+    <div class="app-card" data-category="action" data-name="GTA 5">
+      <img src="images/552617989.png" alt="GTA 5">
+      <h3>GTA 5</h3>
+      <div class="downloads">+34K Downloads</div>
+      <div class="button-group">
+        <button class="install-btn ios-btn" onclick="showLoading()"><i class="fab fa-apple"></i> iOS Version</button>
+        <button class="install-btn android-btn" onclick="showLoading()"><i class="fab fa-android"></i> Android Version</button>
+      </div>
+    </div>
+
+    <!-- Game 8b -->
+    <div class="app-card" data-category="sports" data-name="Baseball 9 Unlocked">
+      <img src="images/132884236.png" alt="Baseball 9 Unlocked">
+      <h3>Baseball 9 Unlocked</h3>
+      <div class="downloads">+9K Downloads</div>
+      <div class="button-group">
+        <button class="install-btn ios-btn" onclick="showLoading()"><i class="fab fa-apple"></i> iOS Version</button>
+        <button class="install-btn android-btn" onclick="showLoading()"><i class="fab fa-android"></i> Android Version</button>
+      </div>
+    </div>
+
+    <!-- Game 9 -->
+    <div class="app-card" data-category="racing" data-name="The Crew Motorfest Mob">
+      <img src="images/626377705.jpg" alt="The Crew Motorfest Mob">
+      <h3>The Crew Motorfest Mob</h3>
+      <div class="downloads">+8K Downloads</div>
+      <div class="button-group">
+        <button class="install-btn ios-btn" onclick="showLoading()"><i class="fab fa-apple"></i> iOS Version</button>
+        <button class="install-btn android-btn" onclick="showLoading()"><i class="fab fa-android"></i> Android Version</button>
+      </div>
+    </div>
+
+    <!-- Game 4c -->
+    <div class="app-card" data-category="action" data-name="Bad Guy">
+      <img src="images/170307787.png" alt="Bad Guy">
+      <h3>Bad Guy</h3>
+      <div class="downloads">+1.3K Downloads</div>
+      <div class="button-group">
+        <button class="install-btn ios-btn" onclick="showLoading()"><i class="fab fa-apple"></i> iOS Version</button>
+        <button class="install-btn android-btn" onclick="showLoading()"><i class="fab fa-android"></i> Android Version</button>
+      </div>
+    </div>
+
+    <!-- GAME CARDS END -->
+  </div>
+
+  <!-- How It Works Section -->
+  <section class="how-it-works" id="how-it-works">
+    <h2>How It Works</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-icon"><i class="fas fa-search"></i></div>
+        <h3>Find Your Game</h3>
+        <p>Browse our extensive collection of popular apps and games. Use the search or categories to find what you're looking for.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon"><i class="fas fa-download"></i></div>
+        <h3>Download</h3>
+        <p>Click the download button for your preferred platform (iOS or Android). Complete a quick verification to access your download.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon"><i class="fas fa-gamepad"></i></div>
+        <h3>Install & Play</h3>
+        <p>Follow the simple installation instructions and enjoy your game! Our support team is always available if you need help.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="support-note">
+    Need help? Contact us anytime on <strong><a href="https://instagram.com/gmoby.com_" target="_blank">Instagram</a></strong>.
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-links">
+      <a href="#">Home</a>
+      <a href="#browse">Browse</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="https://instagram.com/gmoby.com_" target="_blank">Support</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+    <div class="copyright">
+      © 2023 GMOBY.COM. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Loading Overlay -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loader"></div>
+    <div class="loading-text">Preparing your download...</div>
+  </div>
+
+  <!-- AdBlueMedia Locker -->
+  <script type="text/javascript">
+    var sjqjP_MtN_LAfsKc={"it":4477484,"key":"40f76"};
+  </script>
+  <script src="js/3e77d7a.js"></script>
+
+  <script>
+    function showLoading() {
+      document.getElementById('loadingScreen').style.display = 'flex';
+      setTimeout(() => {
+        _Nl(); // Trigger AdBlueMedia locker
+      }, 2000);
+    }
+
+    // ── Category filter ──────────────────────────────────────────────
+    const categoryLinks = document.querySelectorAll('.category');
+    const cards = document.querySelectorAll('.app-card');
+
+    function applyFilters() {
+      const activeFilter = document.querySelector('.category.active')?.dataset.filter || 'all';
+      const searchTerm   = document.getElementById('searchInput').value.toLowerCase().trim();
+
+      cards.forEach(card => {
+        const matchesCategory = activeFilter === 'all' || card.dataset.category === activeFilter;
+        const matchesSearch   = !searchTerm || card.dataset.name.toLowerCase().includes(searchTerm);
+        card.classList.toggle('hidden', !(matchesCategory && matchesSearch));
+      });
+    }
+
+    categoryLinks.forEach(link => {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        categoryLinks.forEach(l => l.classList.remove('active'));
+        this.classList.add('active');
+        applyFilters();
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', applyFilters);
+
+    // ── Smooth scrolling for anchor links ────────────────────────────
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const target = this.getAttribute('href');
+        if (target === '#') return;
+        const el = document.querySelector(target);
+        if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth' }); }
+      });
+    });
+  </script>
+
+</body></html>
